@@ -45,7 +45,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
-from torch.distributions import Categorical, Normal
+from torch.distributions import Categorical, Normal, kl_divergence
 
 
 NAME = "PPO_FrozenLake"
@@ -307,12 +307,13 @@ def train(seed, total_steps, out_dir, device, name):
             if total_step >= next_eval:
                 rec.evaluate(act_greedy, total_step, cfg["eval_episodes"])
                 next_eval += cfg["eval_interval"]
-        # [PC] δ_t ← r_t + γ (1 − d_t) V(s_{t+1}) − V(s_t),   Â_t ← Σ_l (γλ)^l δ_{t+l},   R̂_t ← Â_t + V(s_t);   π_old ← π_θ
         os_, as_, rs, s2s, ts, es = zip(*rollout)
         sb, s2b, ab = to_t(os_, device), to_t(s2s, device), to_t(np.asarray(as_), device, act_dtype)
         with torch.no_grad():
-            v, v2 = critic(sb).cpu().numpy(), critic(s2b).cpu().numpy()
             logp_old = actor.log_prob(actor.dist(sb), ab)
+        # [PC] δ_t ← r_t + γ (1 − d_t) V(s_{t+1}) − V(s_t),   Â_t ← Σ_l (γλ)^l δ_{t+l},   R̂_t ← Â_t + V(s_t);   π_old ← π_θ
+        with torch.no_grad():
+            v, v2 = critic(sb).cpu().numpy(), critic(s2b).cpu().numpy()
         adv, ret = compute_returns(rs, ts, es, v, v2, gamma, lam)
         adv, ret = to_t(adv, device), to_t(ret, device)
         adv = (adv - adv.mean()) / (adv.std() + 1e-8)
