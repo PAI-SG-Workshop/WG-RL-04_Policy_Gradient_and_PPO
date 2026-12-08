@@ -35,16 +35,35 @@ Model information in this README is generated from the working-group model list 
 | Actor_Critic_FrozenLake | 5 | 5/5 | 268 | 0.968 | - |
 | Actor_Critic_MountainCar | 5 | 0/5 | - | -200.000 | - |
 | Actor_Critic_MountainCarContinuous | 5 | 0/5 | - | -5.378 | - |
+| GAE_CartPole | 5 | 5/5 | 720 | 486.600 | - |
+| GAE_FrozenLake | 5 | 5/5 | 1666 | 0.990 | - |
+| GAE_HalfCheetah | 5 | 0/5 | - | 684.091 | - |
+| GAE_InvertedPendulum | 5 | 5/5 | 2027 | 905.602 | - |
+| GAE_MountainCarContinuous | 5 | 5/5 | 501 | 92.068 | - |
+| ICM_PPO_MountainCar | 5 | 5/5 | 1328 | -102.690 | - |
+| ICM_PPO_MountainCarContinuous | 5 | 3/5 | 137 | 56.380 | - |
 | PPO_CartPole | 5 | 5/5 | 382 | 500.000 | - |
 | PPO_FrozenLake | 5 | 5/5 | 603 | 0.912 | - |
 | PPO_HalfCheetah | 5 | 0/5 | - | 1672.101 | - |
 | PPO_InvertedPendulum | 5 | 5/5 | 922 | 1000.000 | - |
 | PPO_MountainCar | 5 | 5/5 | 2120 | -107.458 | - |
 | PPO_MountainCarContinuous | 5 | 3/5 | 140 | 55.734 | - |
+| PPO_RND_MountainCar | 5 | 5/5 | 1829 | -110.702 | - |
+| PPO_RND_MountainCarContinuous | 5 | 3/5 | 148 | 50.616 | - |
 | REINFORCE_CartPole | 5 | 5/5 | 560 | 488.324 | - |
 | REINFORCE_FrozenLake | 5 | 5/5 | 415 | 0.992 | - |
 | REINFORCE_MountainCar | 5 | 0/5 | - | -200.000 | - |
 | REINFORCE_MountainCarContinuous | 5 | 4/5 | 982 | 90.404 | - |
+| TNPG_CartPole | 5 | 5/5 | 413 | 500.000 | - |
+| TNPG_FrozenLake | 5 | 5/5 | 1377 | 1.000 | - |
+| TNPG_HalfCheetah | 5 | 0/5 | - | 990.118 | - |
+| TNPG_InvertedPendulum | 5 | 5/5 | 1310 | 1000.000 | - |
+| TNPG_MountainCarContinuous | 5 | 2/5 | 161 | 37.557 | - |
+| TRPO_CartPole | 5 | 5/5 | 413 | 500.000 | - |
+| TRPO_FrozenLake | 5 | 5/5 | 1377 | 1.000 | - |
+| TRPO_HalfCheetah | 5 | 0/5 | - | 994.442 | - |
+| TRPO_InvertedPendulum | 5 | 5/5 | 1756 | 1000.000 | - |
+| TRPO_MountainCarContinuous | 5 | 3/5 | 146 | 56.405 | - |
 
 Source: results/summary.csv; curves: results/curves/
 
